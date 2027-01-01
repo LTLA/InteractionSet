@@ -64,9 +64,9 @@ test_that("Inflation with integers works", {
     expect_is(as.matrix(out2), "dgCMatrix")
     expect_equal(dim(out), dim(out2))
     ref <- as.matrix(out)
-    not.missing <- Matrix::which(!is.na(ref))
+    not.missing <- !is.na(ref)
     expect_equal(as.matrix(out2)[not.missing], ref[not.missing])
-    expect_true(all(as.matrix(as.matrix(out2))[!not.missing]==0))
+    expect_true(all(as.matrix(out2)[!not.missing]==0))
 
     # Testing default fill.
     outx <- inflate(interactions(x), chosen.rows, chosen.cols) 
